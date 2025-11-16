@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--<meta http-equiv='X-UA-Compatible' content='IE=edge'>-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic IGV Testing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header style="padding: 20px; background: #f2f2f2;">
+    <h1>Norovirus Genome Explorer</h1>
+    <p>
+        This page uses <strong>igv.js</strong> to visualize the Norovirus GII.4 genome
+        (reference: <code>NC_039477</code>). Scroll, zoom, and click features to explore ORFs,
+        annotations, and other genomic features. Mostly as an educational exercise.
+    </p>
+</header>
+
+<hr>
+
+<div id="igv-div" style="width: 100%; margin-top: 20px;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/igv@latest/dist/igv.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const options = {
+      genome: {
+        fastaURL: "norovirus.fasta",
+        name: "Norovirus GII.4 (NC_039477)"
+      },
+      tracks: [
+        {
+          name: "Open Reading Frames",
+          type: "annotation",
+          format: "gff3",
+          url: "orfs.gff3",
+          height: 100,
+          displayMode: "EXPANDED"
+        },
+        {
+          name: "Gene annotations2",
+          type: "annotation",
+          format: "gff3",
+          url: "genes.gff3",
+          height: 300,
+          displayMode: "EXPANDED"
+        }
+      ]
+    };
+
+    igv.createBrowser(document.getElementById("igv-div"), options)
+      .then(browser => console.log("IGV initialized"));
+  });
+</script>
+
+
+</body>
+</html>
